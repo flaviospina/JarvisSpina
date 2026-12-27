@@ -1,0 +1,89 @@
+/* assets/css/app.css — Febrosh: fundo escuro, âmbar e ciano */
+:root {
+    --fundo: #070b12;
+    --painel: #0e1520;
+    --borda: #1e2c40;
+    --texto: #e6edf5;
+    --suave: #93a4b8;
+    --ambar: #ffb347;
+    --ciano: #4fd8e8;
+    --erro: #ff7a7a;
+    --ok: #6fe0a0;
+}
+* { box-sizing: border-box; }
+html { color-scheme: dark; }
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #12243a 0%, var(--fundo) 60%);
+    color: var(--texto);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+a { color: var(--ciano); }
+a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--ambar); outline-offset: 2px; }
+
+.topo {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+    padding: 14px 20px; border-bottom: 1px solid var(--borda);
+}
+.marca { display: inline-flex; align-items: center; gap: 10px; color: var(--texto); text-decoration: none; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+.marca-nucleo {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: radial-gradient(circle, var(--ambar) 0 30%, transparent 32%), conic-gradient(var(--ciano), transparent 40%, var(--ciano) 60%, transparent 90%, var(--ciano));
+    box-shadow: 0 0 12px rgba(79, 216, 232, .6);
+}
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+nav a { text-decoration: none; padding: 6px 0; }
+nav form { margin: 0; }
+
+main { max-width: 980px; margin: 0 auto; padding: 24px 16px 60px; }
+h1 { font-size: 1.6rem; margin: 0 0 12px; }
+h2 { font-size: 1.2rem; margin: 0 0 12px; color: var(--ambar); }
+h3 { font-size: 1rem; margin: 20px 0 8px; color: var(--suave); }
+
+.cartao { background: var(--painel); border: 1px solid var(--borda); border-radius: 14px; padding: 22px; margin: 0 0 20px; }
+.estreito { max-width: 460px; margin-left: auto; margin-right: auto; }
+.nota { color: var(--suave); font-size: .9rem; }
+
+label { display: block; margin: 14px 0 6px; font-size: .92rem; color: var(--suave); }
+input[type=text], input[type=email], input[type=password] {
+    width: 100%; min-height: 46px; padding: 10px 12px; border-radius: 10px;
+    border: 1px solid var(--borda); background: #09101a; color: var(--texto); font: inherit;
+}
+button {
+    min-height: 46px; margin-top: 18px; padding: 10px 18px; border: 0; border-radius: 10px;
+    background: var(--ambar); color: #1a1205; font: inherit; font-weight: 700; cursor: pointer;
+}
+button:hover { filter: brightness(1.1); }
+.botao-secundario { margin-top: 0; min-height: 38px; padding: 6px 12px; background: transparent; color: var(--ciano); border: 1px solid var(--ciano); font-weight: 500; }
+.botao-texto { margin: 0; min-height: 0; padding: 6px 0; background: none; color: var(--ciano); font-weight: 400; }
+
+.em-linha { display: flex; flex-wrap: wrap; align-items: end; gap: 12px; }
+.em-linha label { margin: 0 0 6px; flex-basis: 100%; }
+.em-linha input { flex: 1 1 220px; width: auto; }
+.em-linha button { margin-top: 0; }
+.acoes { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+
+.aviso { padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borda); margin: 0 0 16px; }
+.aviso p { margin: 0 0 8px; }
+.aviso-erro { border-color: var(--erro); color: var(--erro); }
+.aviso-erro::before { content: "Erro: "; font-weight: 700; }
+.aviso-ok { border-color: var(--ok); }
+.aviso-aviso { border-color: var(--ambar); }
+.link-convite { font-family: ui-monospace, Consolas, monospace; font-size: .85rem; }
+
+.rolagem { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: .92rem; }
+th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--borda); vertical-align: middle; }
+th { color: var(--suave); font-weight: 600; white-space: nowrap; }
+td form { margin: 0; }
+dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0; }
+dt { color: var(--suave); }
+dd { margin: 0; overflow-wrap: anywhere; }
+
+@media (max-width: 600px) {
+    .topo { padding: 12px 14px; }
+    .cartao { padding: 16px; }
+    h1 { font-size: 1.35rem; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
